@@ -50,7 +50,7 @@ function setUpWhatIf(bugs, updateChart) {
     });
 
     function updateWhatIf() {
-        d3.select('#year-input').property('value', fromYear);
+        d3.select('#year-input').property('value', fromYear).property('disabled', selectedFamily === null);
         d3.select('#year-output').text(fromYear);
         buttons.attr('aria-pressed', d => String(d.name === selectedFamily));
 
@@ -67,7 +67,7 @@ function setUpWhatIf(bugs, updateChart) {
 
     function showResults() {
         if (selectedFamily === null) {
-            d3.select('#prevented-text').text('Pick a family above to see what happens when it gets removed.');
+            d3.select('#prevented-text').text('Start by picking a family above, then move the year slider.');
             d3.select('#patterns-text').text('');
             d3.select('#patching-text').text('');
             d3.selectAll('.progress-bar').style('width', '0%');
