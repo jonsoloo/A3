@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fix the flaw, not the bug</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Fix the flaw, not the bug</h1>
+        <p>Since November 2021, CISA, the US government's cybersecurity agency, has kept a list of software bugs
+            that attackers have used in real attacks. It now holds <span data-stat="total"></span> bugs, and each
+            one asks defenders to patch, one bug at a time. Step through the chart below to see where those bugs
+            come from.</p>
+        <p class="byline">A CMSC471 project by Name 1, Name 2 and Name 3.</p>
+
+        <!-- Drag the slider or click a dot to move the chart to the next part of the story -->
+        <div id="story">
+            <div id="story-nav">
+                <button id="step-back" type="button" class="btn btn-sm btn-outline-dark">Back</button>
+                <div id="story-slider"></div>
+                <button id="step-next" type="button" class="btn btn-sm btn-outline-dark">Next</button>
+            </div>
+            <div id="story-captions" aria-live="polite">
+                <p class="caption" data-step="0">Each dot is one bug from CISA's Known Exploited Vulnerabilities
+                    catalog, placed on the day CISA added it. All <span data-stat="total"></span> were used by real
+                    attackers. Hover over a dot to see which bug it is.</p>
+                <p class="caption" data-step="1">The tall stack in November 2021 is the catalog's launch, when CISA
+                    added <span data-stat="launch-count"></span> bugs in one day. A dot's date is when the bug joined
+                    the list, not when attackers first used it.</p>
+                <p class="caption" data-step="2">Color shows the kind of mistake behind each bug, its flaw type,
+                    grouped into families.</p>
+                <p class="caption" data-step="3">Grouped by family, the pattern is plain.
+                    <span data-stat="top-family"></span> alone accounts for <span data-stat="top-family-count"></span>
+                    bugs. Each family is one kind of mistake, made again and again across many products.</p>
+                <p class="caption" data-step="4">Dark rings mark the <span data-stat="ransomware"></span> bugs that
+                    criminals used in ransomware campaigns. Every family feeds them.</p>
+                <p class="caption" data-step="5">Memory safety bugs are shrinking as a share of new entries, from
+                    <span data-stat="memory-first"></span> in <span data-stat="first-year"></span> to
+                    <span data-stat="memory-last"></span> in <span data-stat="last-year"></span>. Google saw the same
+                    drop in Android after it moved new code to memory-safe languages. The catalog alone can't prove
+                    the cause, but the direction matches.</p>
+            </div>
+            <ul id="legend"></ul>
+            <div id="story-vis"></div>
+        </div>
+
+        <h2>One flaw, many attacks</h2>
+        <p>Follow each bug from its flaw family to the specific mistake, then to the attack patterns MITRE links to
+            that mistake, then to the attack stages in MITRE ATT&amp;CK those patterns serve. Band width shows
+            exploited bugs. A bug linked to several patterns splits its width among them. Click any block or
+            colored band to light up the paths that run through it, and hover over either to see its count.</p>
+        <div id="flow-controls">
+            <p id="flow-readout" aria-live="polite"></p>
+            <button id="flow-reset" type="button" class="btn btn-sm btn-outline-secondary" hidden>Clear selection</button>
+        </div>
+        <div id="flow-vis"></div>
+
+        <h2>Patch the bug, or remove the family?</h2>
+        <p>Patching fixes one known bug, after attackers have already used it. Removing a family, for example by
+            writing new code in a memory-safe language, stops the bugs that would have come later. Pick a family
+            and the year you remove it to see which later bugs never happen.</p>
+        <div id="whatif-controls">
+            <div id="family-buttons"></div>
+            <label for="year-input" class="form-label">Removed starting in <output id="year-output"></output></label>
+            <input id="year-input" type="range" class="form-range" step="1">
+        </div>
+        <div id="whatif-vis"></div>
+        <div id="whatif-results" aria-live="polite">
+            <p id="prevented-text"></p>
+            <div class="progress"><div id="prevented-bar" class="progress-bar"></div></div>
+            <p id="patterns-text"></p>
+            <div class="progress"><div id="patterns-bar" class="progress-bar"></div></div>
+            <p id="patching-text" class="text-muted"></p>
+            <button id="best-button" type="button" class="btn btn-sm btn-outline-dark">Show the family that prevents the most</button>
+            <button id="whatif-reset" type="button" class="btn btn-sm btn-outline-secondary">Reset</button>
+            <p class="caveat">This is a what-if. It assumes removing a family stops every later bug of that kind,
+                which real fixes only approach.</p>
+        </div>
+
+        <h2>About the data</h2>
+        <h3>Sources</h3>
+        <ul>
+            <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA Known Exploited Vulnerabilities catalog</a>, the exploited bugs and their flaw types.</li>
+            <li><a href="https://cwe.mitre.org/">MITRE CWE</a>, names of flaw types.</li>
+            <li><a href="https://capec.mitre.org/">MITRE CAPEC</a>, attack patterns linked to each flaw type.</li>
+            <li><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a>, techniques and attack stages. © The MITRE Corporation.</li>
+        </ul>
+        <h3>How we built it</h3>
+        <p><code>scripts/build_data.py</code> downloads the four sources and joins them on their IDs: bug to flaw
+            type to attack pattern to ATT&amp;CK technique and stage. We grouped flaw types into families ourselves.
+            Bugs without a flaw type in CISA's data are marked Unknown. Data current to
+            <span data-stat="latest-date"></span>.</p>
+        <h3>Limits</h3>
+        <p>MITRE notes that flaw types assigned to catalog entries are not always accurate. Paths show what MITRE's
+            catalogs say a flaw makes possible, not the steps of a particular breach.</p>
+        <h3>Research and inspiration</h3>
+        <ul>
+            <li>MITRE, <a href="https://cwe.mitre.org/top25/archive/2025/2025_kev_insights.html">CWE Top 10 KEV Weaknesses</a> (2025).</li>
+            <li>CISA, NSA and partners, <a href="https://www.cisa.gov/case-memory-safe-roadmaps">The Case for Memory Safe Roadmaps</a> (2023).</li>
+            <li>Google, <a href="https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html">Eliminating Memory Safety Vulnerabilities at the Source</a> (2024).</li>
+            <li>Segel and Heer, Narrative Visualization: Telling Stories with Data, IEEE TVCG (2010).</li>
+            <li>Heer and Robertson, Animated Transitions in Statistical Data Graphics, IEEE TVCG (2007).</li>
+            <li>Okabe and Ito, Color Universal Design palette, used for the flaw families.</li>
+        </ul>
+        <h3>Built with</h3>
+        <p><a href="https://d3js.org/">D3</a>, <a href="https://github.com/d3/d3-sankey">d3-sankey</a> and
+            <a href="https://getbootstrap.com/">Bootstrap</a>.</p>
+
+        <div id="tooltip" style="display:none"></div>
+    </div>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+    <script src="https://unpkg.com/d3-simple-slider"></script>
+    <script src="js/flow.js"></script>
+    <script src="js/whatif.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

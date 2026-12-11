@@ -1,0 +1,197 @@
+* {
+    font-family: DM Sans, sans-serif;
+}
+
+body {
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+h1 {
+    font-weight: 700;
+    margin-top: 2rem;
+}
+
+h2 {
+    font-weight: 700;
+    margin-top: 5rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+}
+
+.byline {
+    color: #666666;
+    font-size: 0.9rem;
+}
+
+svg {
+    width: 100%;
+    height: auto;
+}
+
+#story {
+    margin-top: 2rem;
+}
+
+#story-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#story-slider {
+    flex: 1;
+}
+
+/* One dot per story step on the slider; the current step's dot is filled */
+.step-dot {
+    fill: white;
+    stroke: #222222;
+    stroke-width: 2px;
+    cursor: pointer;
+}
+
+.step-dot.is-active {
+    fill: #222222;
+}
+
+#story-slider .tick text {
+    font-size: 12px;
+}
+
+#story-captions {
+    min-height: 6.5rem;
+}
+
+.caption {
+    margin: 0;
+}
+
+#legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    transition: opacity 400ms;
+}
+
+#legend .swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 0.35rem;
+}
+
+#legend.is-hidden {
+    opacity: 0;
+}
+
+#flow-controls {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    min-height: 3rem;
+}
+
+#flow-readout {
+    font-weight: 600;
+}
+
+.flow-node,
+.flow-band {
+    cursor: pointer;
+}
+
+.flow-label {
+    font-size: 11px;
+    paint-order: stroke;
+    stroke: white;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+#family-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.family-button {
+    border: 1.5px solid var(--family-color);
+    background: white;
+    border-radius: 4px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.9rem;
+}
+
+.family-button[aria-pressed="true"] {
+    background: var(--family-color);
+    color: white;
+}
+
+#whatif-results p {
+    margin: 1rem 0 0.35rem;
+}
+
+#whatif-results button {
+    margin-top: 1rem;
+}
+
+.caveat {
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+.chart-label {
+    font-size: 12px;
+    fill: #222222;
+}
+
+.chart-label.strong {
+    font-weight: 600;
+}
+
+.chart-label.muted {
+    fill: #666666;
+}
+
+.note-line {
+    stroke: #222222;
+}
+
+.note-line.dashed {
+    stroke-dasharray: 4 4;
+}
+
+#tooltip {
+    position: absolute;
+    z-index: 10;
+    max-width: 320px;
+    padding: 8px 10px;
+    background: white;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    pointer-events: none;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #legend {
+        transition: none;
+    }
+}
