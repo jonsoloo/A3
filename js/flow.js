@@ -9,6 +9,9 @@ const labelLength = 30;
 const nodeGray = '#666666';
 const columnTitles = ['Flaw family', 'Flaw type (CWE)', 'Attack pattern (CAPEC)', 'Attack stage (ATT&CK)'];
 
+// Where a block sits in its column: real groups first, then the "Other" groups, then the groups with no data
+const groupOrder = { named: 0, other: 1, missing: 2 };
+
 function shorten(text) {
     return text.length > labelLength ? text.slice(0, labelLength - 1) + '…' : text;
 }
@@ -33,9 +36,14 @@ function buildFlowGraph(bugs) {
     const nodes = new Map();
     const links = new Map();
 
-    function addNode(id, column, title) {
-        if (!nodes.has(id)) nodes.set(id, { id, column, title, label: shorten(title) });
+    function addNode(id, column, title, group = 'named') {
+        if (!nodes.has(id)) nodes.set(id, { id, column, title, group, label: shorten(title) });
         return id;
+    }
+
+    function familyGroup(family) {
+        if (family === 'Unknown') return 'missing';
+        return family === 'Other' ? 'other' : 'named';
     }
 
     // One link per source, target and family, so every band keeps its family color.
@@ -55,30 +63,33 @@ function buildFlowGraph(bugs) {
         const share = 1 / bug.paths.length;
         bug.paths.forEach((bugPath, index) => {
             const path = { ...bugPath, bugId: bug.id, key: `${bug.id}#${index}` };
-            const family = addNode(`family:${path.family}`, 0, path.family);
+            const family = addNode(`family:${path.family}`, 0, path.family, familyGroup(path.family));
 
             if (!path.cweId) {
-                addLink(family, addNode('flaw:none', 1, 'No flaw type listed'), path, share);
+                addLink(family, addNode('flaw:none', 1, 'No flaw type listed', 'missing'), path, share);
                 return;
             }
             const flaw = keptFlawTypes.has(path.cweId)
                 ? addNode(`flaw:${path.cweId}`, 1, `${path.cweId} ${path.cweName}`.trim())
-                : addNode('flaw:other', 1, 'Other flaw types');
+                : addNode('flaw:other', 1, 'Other flaw types', 'other');
             addLink(family, flaw, path, share);
 
             if (!path.capecId) {
-                addLink(flaw, addNode('pattern:none', 2, 'No attack pattern on file'), path, share);
+                addLink(flaw, addNode('pattern:none', 2, 'No attack pattern on file', 'missing'), path, share);
                 return;
             }
             const pattern = keptPatterns.has(path.capecId)
                 ? addNode(`pattern:${path.capecId}`, 2, `${path.capecId} ${path.capecName}`)
-                : addNode('pattern:other', 2, 'Other attack patterns');
+                : addNode('pattern:other', 2, 'Other attack patterns', 'other');
             addLink(flaw, pattern, path, share);
 
             // A technique can belong to several stages, so the path's weight is split again
-            const stages = path.tactics.length ? path.tactics : ['Not mapped to ATT&CK'];
-            stages.forEach(stage => {
-                addLink(pattern, addNode(`stage:${stage}`, 3, stage), path, share / stages.length);
+            if (path.tactics.length === 0) {
+                addLink(pattern, addNode('stage:none', 3, 'Not mapped to ATT&CK', 'missing'), path, share);
+                return;
+            }
+            path.tactics.forEach(stage => {
+                addLink(pattern, addNode(`stage:${stage}`, 3, stage), path, share / path.tactics.length);
             });
         });
     });
@@ -91,6 +102,16 @@ function collectFromLinks(node, field) {
     return items;
 }
 
+// Sort blocks top to bottom: by group, then families in legend order, then everything else biggest first
+function compareBlocks(a, b) {
+    const byGroup = groupOrder[a.group] - groupOrder[b.group];
+    if (byGroup !== 0) return byGroup;
+    if (a.column === 0) {
+        return families.findIndex(f => f.name === a.title) - families.findIndex(f => f.name === b.title);
+    }
+    return b.value - a.value;
+}
+
 function drawFlowChart(bugs) {
     const bugById = new Map(bugs.map(d => [d.id, d]));
 
@@ -99,6 +120,7 @@ function drawFlowChart(bugs) {
         .nodeAlign(d3.sankeyLeft)
         .nodeWidth(12)
         .nodePadding(9)
+        .nodeSort(compareBlocks)
         .extent([[0, 0], [flowWidth, flowHeight]]);
     const { nodes, links } = sankey(buildFlowGraph(bugs));
 
