@@ -2,6 +2,8 @@
 
 CMSC471 Assignment 3 by Emmanuel Adedeji, Ricky Chen, and Jonathan Solomon.
 
+**Live demo:** https://jonsoloo.github.io/A3/
+
 Since November 2021, CISA has kept a list of software bugs that attackers have actually used in real attacks, which is called the Known Exploited Vulnerabilities (KEV) catalog. For each bug on the list, defenders are told to patch it, one bug at a time. In this project we look at where these bugs come from, and we can see that most of them come from the same few kinds of mistakes, which MITRE calls flaw types (CWE). We follow each bug from its flaw type to the attack patterns (CAPEC) that flaw makes possible, and then to the attack stages in MITRE ATT&CK that those patterns are used in.
 
 The page has three parts:
