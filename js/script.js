@@ -313,7 +313,8 @@ function bugTooltipLines(bug) {
 // A horizontal slider with one dot per story step, built like the year slider in lab 8.
 // Back and Next move the slider one stop, and the slider's onchange updates the chart and caption.
 function setUpStorySlider(updateStory) {
-    const sliderWidth = 560;
+    const sliderWidth = 520;
+    const sliderPadding = 60;
     let currentStep = null;
 
     const slider = d3.sliderHorizontal()
@@ -329,9 +330,9 @@ function setUpStorySlider(updateStory) {
 
     const sliderGroup = d3.select('#story-slider')
         .append('svg')
-        .attr('viewBox', `0 0 ${sliderWidth + 80} 60`)
+        .attr('viewBox', `0 0 ${sliderWidth + 2 * sliderPadding} 60`)
         .append('g')
-        .attr('transform', 'translate(40,16)')
+        .attr('transform', `translate(${sliderPadding},16)`)
         .call(slider);
 
     // Draw a dot on every tick; clicking a dot jumps to that step
