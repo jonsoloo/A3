@@ -11,11 +11,12 @@
 <body>
     <div class="container">
         <h1>Fix the flaw, not the bug</h1>
-        <p>Since November 2021, CISA, the US government's cybersecurity agency, has kept a list of software bugs
-            that attackers have used in real attacks. It now holds <span data-stat="total"></span> bugs, and each
-            one asks defenders to patch, one bug at a time. Step through the chart below to see where those bugs
-            come from.</p>
-        <p class="byline">A CMSC471 project by Name 1, Name 2 and Name 3.</p>
+        <p>Since November 2021, CISA, which is the US government's cybersecurity agency, has kept a list of software
+            bugs that attackers have actually used in real attacks. The list now has <span data-stat="total"></span>
+            bugs, and for each one defenders are told to patch it, one bug at a time. In this project we look at
+            where these bugs come from, and we can see that most of them come from the same few kinds of mistakes.
+            Use the slider or the Back and Next buttons below to step through the chart.</p>
+        <p class="byline">A CMSC471 project by Emmanuel Adedeji, Ricky Chen, and Jonathan Solomon.</p>
 
         <!-- Drag the slider or click a dot to move the chart to the next part of the story -->
         <div id="story">
@@ -26,43 +27,53 @@
             </div>
             <div id="story-captions" aria-live="polite">
                 <p class="caption" data-step="0">Each dot is one bug from CISA's Known Exploited Vulnerabilities
-                    catalog, placed on the day CISA added it. All <span data-stat="total"></span> were used by real
-                    attackers. Hover over a dot to see which bug it is.</p>
-                <p class="caption" data-step="1">The tall stack in November 2021 is the catalog's launch, when CISA
-                    added <span data-stat="launch-count"></span> bugs in one day. A dot's date is when the bug joined
-                    the list, not when attackers first used it.</p>
-                <p class="caption" data-step="2">Color shows the kind of mistake behind each bug, its flaw type,
-                    grouped into families.</p>
-                <p class="caption" data-step="3">Grouped by family, the pattern is plain.
-                    <span data-stat="top-family"></span> alone accounts for <span data-stat="top-family-count"></span>
-                    bugs. Each family is one kind of mistake, made again and again across many products.</p>
-                <p class="caption" data-step="4">Dark rings mark the <span data-stat="ransomware"></span> bugs that
-                    criminals used in ransomware campaigns. Every family feeds them.</p>
-                <p class="caption" data-step="5">Memory safety bugs are shrinking as a share of new entries, from
-                    <span data-stat="memory-first"></span> in <span data-stat="first-year"></span> to
-                    <span data-stat="memory-last"></span> in <span data-stat="last-year"></span>. Google saw the same
-                    drop in Android after it moved new code to memory-safe languages. The catalog alone can't prove
-                    the cause, but the direction matches.</p>
+                    catalog, and it is placed on the date that CISA added it to the list. All
+                    <span data-stat="total"></span> of these bugs were used by real attackers. If you hover over any
+                    dot it'll show you the bug's ID, the product it was found in, and its flaw type.</p>
+                <p class="caption" data-step="1">The big stack of dots in November 2021 is when the catalog first
+                    launched, in which CISA added <span data-stat="launch-count"></span> bugs in just one day. This
+                    means that a dot's date is when the bug was added to the list and not when attackers first used
+                    it.</p>
+                <p class="caption" data-step="2">Now each dot is colored by the kind of mistake that caused the bug,
+                    which is called its flaw type. We grouped the flaw types into families so that similar mistakes
+                    share the same color.</p>
+                <p class="caption" data-step="3">When we group the same dots by family, we can see that a few
+                    families make up most of the bugs. <span data-stat="top-family"></span> alone has
+                    <span data-stat="top-family-count"></span> bugs. Each family is the same kind of mistake being
+                    made over and over again across many different products.</p>
+                <p class="caption" data-step="4">The dots with dark rings are the <span data-stat="ransomware"></span>
+                    bugs that criminals used in ransomware campaigns. We can see that every family has some of these
+                    bugs in it.</p>
+                <p class="caption" data-step="5">Memory safety bugs are becoming a smaller share of the new bugs added
+                    each year, going from <span data-stat="memory-first"></span> in
+                    <span data-stat="first-year"></span> to <span data-stat="memory-last"></span> in
+                    <span data-stat="last-year"></span>. Google saw the same kind of drop in Android after they started
+                    writing new code in memory-safe languages. The catalog alone can't prove that this is the cause,
+                    but it does point in the same direction.</p>
             </div>
             <ul id="legend"></ul>
             <div id="story-vis"></div>
         </div>
 
-        <h2>One flaw, many attacks</h2>
-        <p>Follow each bug from its flaw family to the specific mistake, then to the attack patterns MITRE links to
-            that mistake, then to the attack stages in MITRE ATT&amp;CK those patterns serve. Band width shows
-            exploited bugs. A bug linked to several patterns splits its width among them. Click any block or
-            colored band to light up the paths that run through it, and hover over either to see its count.</p>
+        <h2>How one flaw leads to many attacks</h2>
+        <p>This chart follows each bug from its flaw family, to its specific flaw type (CWE), to the attack patterns
+            that MITRE links to that flaw (CAPEC), and then to the attack stages in MITRE ATT&amp;CK that those
+            patterns are used in. The width of each band shows how many exploited bugs go through it, so a wider
+            band always means more bugs. If a bug is linked to more than one pattern, its width is split evenly
+            between them. If you click any block or colored band it'll light up the paths that go through it, and
+            hovering over either one will show you its count.</p>
         <div id="flow-controls">
             <p id="flow-readout" aria-live="polite"></p>
             <button id="flow-reset" type="button" class="btn btn-sm btn-outline-secondary" hidden>Clear selection</button>
         </div>
         <div id="flow-vis"></div>
 
-        <h2>Patch the bug, or remove the family?</h2>
-        <p>Patching fixes one known bug, after attackers have already used it. Removing a family, for example by
-            writing new code in a memory-safe language, stops the bugs that would have come later. Pick a family
-            and the year you remove it to see which later bugs never happen.</p>
+        <h2>Patching one bug at a time vs. removing a whole family</h2>
+        <p>Patching only fixes one bug that is already known, and usually after attackers have already used it.
+            Removing a whole family, for example by writing new code in a memory-safe language, stops the bugs of
+            that kind that would have come later. Pick a family and the year it gets removed to see which of the
+            later bugs would never have happened. The removed bugs turn into hollow circles, so the more hollow
+            circles there are, the more bugs that fix would have prevented.</p>
         <div id="whatif-controls">
             <div id="family-buttons"></div>
             <label for="year-input" class="form-label">Removed starting in <output id="year-output"></output></label>
@@ -75,28 +86,29 @@
             <p id="patterns-text"></p>
             <div class="progress"><div id="patterns-bar" class="progress-bar"></div></div>
             <p id="patching-text" class="text-muted"></p>
-            <button id="best-button" type="button" class="btn btn-sm btn-outline-dark">Show the family that prevents the most</button>
+            <button id="best-button" type="button" class="btn btn-sm btn-outline-dark">Show which family prevents the most bugs</button>
             <button id="whatif-reset" type="button" class="btn btn-sm btn-outline-secondary">Reset</button>
-            <p class="caveat">This is a what-if. It assumes removing a family stops every later bug of that kind,
-                which real fixes only approach.</p>
+            <p class="caveat">This is only a what-if. It assumes that removing a family stops every later bug of
+                that kind, which real fixes can only get close to.</p>
         </div>
 
         <h2>About the data</h2>
         <h3>Sources</h3>
         <ul>
-            <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA Known Exploited Vulnerabilities catalog</a>, the exploited bugs and their flaw types.</li>
-            <li><a href="https://cwe.mitre.org/">MITRE CWE</a>, names of flaw types.</li>
-            <li><a href="https://capec.mitre.org/">MITRE CAPEC</a>, attack patterns linked to each flaw type.</li>
-            <li><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a>, techniques and attack stages. © The MITRE Corporation.</li>
+            <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA Known Exploited Vulnerabilities catalog</a>, which is where the exploited bugs and their flaw types come from.</li>
+            <li><a href="https://cwe.mitre.org/">MITRE CWE</a>, which gives us the names of each flaw type.</li>
+            <li><a href="https://capec.mitre.org/">MITRE CAPEC</a>, which links each flaw type to the attack patterns it makes possible.</li>
+            <li><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a>, which gives us the attack techniques and the attack stages they belong to. © The MITRE Corporation.</li>
         </ul>
         <h3>How we built it</h3>
-        <p><code>scripts/build_data.py</code> downloads the four sources and joins them on their IDs: bug to flaw
-            type to attack pattern to ATT&amp;CK technique and stage. We grouped flaw types into families ourselves.
-            Bugs without a flaw type in CISA's data are marked Unknown. Data current to
-            <span data-stat="latest-date"></span>.</p>
+        <p>Our script <code>scripts/build_data.py</code> downloads all four sources and joins them together on
+            their IDs, going from bug to flaw type to attack pattern to ATT&amp;CK technique and stage. We grouped
+            the flaw types into families ourselves, and any bug that doesn't have a flaw type in CISA's data is
+            marked as Unknown. The data is current up to <span data-stat="latest-date"></span>.</p>
         <h3>Limits</h3>
-        <p>MITRE notes that flaw types assigned to catalog entries are not always accurate. Paths show what MITRE's
-            catalogs say a flaw makes possible, not the steps of a particular breach.</p>
+        <p>MITRE has noted that the flaw types assigned to the catalog's bugs are not always accurate. In addition,
+            the paths only show what MITRE's catalogs say a flaw makes possible, and not the actual steps of a
+            specific breach.</p>
         <h3>Research and inspiration</h3>
         <ul>
             <li>MITRE, <a href="https://cwe.mitre.org/top25/archive/2025/2025_kev_insights.html">CWE Top 10 KEV Weaknesses</a> (2025).</li>
@@ -107,8 +119,9 @@
             <li>Okabe and Ito, Color Universal Design palette, used for the flaw families.</li>
         </ul>
         <h3>Built with</h3>
-        <p><a href="https://d3js.org/">D3</a>, <a href="https://github.com/d3/d3-sankey">d3-sankey</a> and
-            <a href="https://getbootstrap.com/">Bootstrap</a>.</p>
+        <p>We built this using <a href="https://d3js.org/">D3</a>, <a href="https://github.com/d3/d3-sankey">d3-sankey</a>
+            for the flow chart, <a href="https://github.com/johnwalley/d3-simple-slider">d3-simple-slider</a> for the
+            story slider, and <a href="https://getbootstrap.com/">Bootstrap</a> for the page layout.</p>
 
         <div id="tooltip" style="display:none"></div>
     </div>

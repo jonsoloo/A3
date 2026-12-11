@@ -67,7 +67,7 @@ function setUpWhatIf(bugs, updateChart) {
 
     function showResults() {
         if (selectedFamily === null) {
-            d3.select('#prevented-text').text('Pick a family to remove.');
+            d3.select('#prevented-text').text('Pick a family above to see what happens when it gets removed.');
             d3.select('#patterns-text').text('');
             d3.select('#patching-text').text('');
             d3.selectAll('.progress-bar').style('width', '0%');
@@ -77,19 +77,19 @@ function setUpWhatIf(bugs, updateChart) {
         const percent = d3.format('.0%');
 
         d3.select('#prevented-text')
-            .text(`Exploited bugs prevented: ${result.prevented} of the ${result.later} added since ${fromYear} (${percent(result.prevented / result.later)})`);
+            .text(`This would have prevented ${result.prevented} of the ${result.later} exploited bugs added since ${fromYear} (${percent(result.prevented / result.later)}).`);
         d3.select('#prevented-bar')
             .style('width', percent(result.prevented / result.later))
             .style('background-color', familyColor(selectedFamily));
 
         d3.select('#patterns-text')
-            .text(`Attack patterns the remaining bugs still open: ${result.patternsAfter} of ${result.patternsBefore}`);
+            .text(`The bugs that are left can still be used for ${result.patternsAfter} of the ${result.patternsBefore} attack patterns.`);
         d3.select('#patterns-bar')
             .style('width', percent(result.patternsAfter / Math.max(1, result.patternsBefore)))
             .style('background-color', ink);
 
         d3.select('#patching-text')
-            .text(`Patching instead means ${result.prevented} separate fixes, each one shipped after attackers were already using the bug.`);
+            .text(`Patching instead would mean ${result.prevented} separate fixes, in which each one is shipped after attackers were already using the bug.`);
     }
 
     updateWhatIf();

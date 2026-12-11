@@ -161,7 +161,7 @@ function drawFlowChart(bugs) {
         if (selected === null) {
             bands.attr('stroke-opacity', 0.45);
             blocks.attr('opacity', 1);
-            d3.select('#flow-readout').text('Click a block or a colored band to trace its bugs.');
+            d3.select('#flow-readout').text('Click a block or a colored band to light up its paths.');
             return;
         }
 

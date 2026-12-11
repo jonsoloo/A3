@@ -26,7 +26,7 @@ const familyColor = d3.scaleOrdinal(families.map(f => f.name), families.map(f =>
 // What the story chart shows at each slider stop, matching data-step in index.html
 const steps = [
     { label: 'All bugs', layout: 'timeline', colorBy: 'ink' },
-    { label: 'Launch', layout: 'timeline', colorBy: 'ink', notes: [{ date: new Date(2021, 10, 3), text: 'Catalog launch, November 3, 2021' }] },
+    { label: 'Launch', layout: 'timeline', colorBy: 'ink', notes: [{ date: new Date(2021, 10, 3), text: 'The catalog launched on November 3, 2021' }] },
     { label: 'Flaw types', layout: 'timeline', colorBy: 'family' },
     { label: 'Families', layout: 'clusters', colorBy: 'family' },
     { label: 'Ransomware', layout: 'clusters', colorBy: 'family', rings: true, focus: d => d.ransomware },
